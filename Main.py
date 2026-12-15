@@ -1,6 +1,7 @@
 import yt_dlp
 import tkinter as tk
 from tkinter import messagebox,filedialog
+from tkinter.scrolledtext import ScrolledText
 import imageio_ffmpeg
 import os
 
@@ -29,11 +30,15 @@ def get__streams_info(link):
 
         info_window=tk.Tk()
         info_window.title("Available Streams")
-        info_window.geometry("750x1000+250+400")
+        info_window.geometry("700x700+500+80")
         info_window.iconbitmap("icon.ico")
         streams="\n\n".join(formats) if formats else "No streams Found"
-        label=tk.Label(info_window,text=streams)
-        label.pack(padx=10,pady=10)
+        frame=tk.Frame(info_window,padx=10,pady=10)
+        frame.pack(fill="both",expand=True)
+        scroll_frame=ScrolledText(frame)
+        scroll_frame.pack(fill="both",expand=True)
+        scroll_frame.insert("1.0",streams)
+        scroll_frame.config(state="disabled")
         tk.Label(text="Enter the ID of the Stream to be Dowloaded").pack(padx=10,pady=10)
         format_id=tk.Entry()
         format_id.pack(padx=10,pady=10)
@@ -46,6 +51,7 @@ def get__streams_info(link):
 def dowload_video(id,url,id_list):
     if id not in id_list:
         messagebox.showerror("Error","Enter a Valid ID")
+        print("Enter Valid ID")
         return 0
     f=tk.StringVar()
     folder=filedialog.askdirectory(title="Select the Location")
@@ -54,7 +60,7 @@ def dowload_video(id,url,id_list):
     path=f.get()
     print(id)
     print(type(id))
-    setting={"format_id":id,"merge_output_format":"mp4","ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),"outtmpl": str(os.path.join(str(path), "%(title)s.%(ext)s"))}
+    setting={"format":f"{id}+bestaudio/video","merge_output_format":"mp4","ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),"outtmpl": str(os.path.join(str(path), "%(title)s.%(ext)s"))}
     yl=yt_dlp.YoutubeDL(setting)
     yl.download(url_list=[url])
     messagebox.showinfo("Status","Video Downloaded Succesfully")
