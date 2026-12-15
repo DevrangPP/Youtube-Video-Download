@@ -30,6 +30,7 @@ def get__streams_info(link):
         info_window=tk.Tk()
         info_window.title("Available Streams")
         info_window.geometry("750x1000+250+400")
+        info_window.iconbitmap("icon.ico")
         streams="\n\n".join(formats) if formats else "No streams Found"
         label=tk.Label(info_window,text=streams)
         label.pack(padx=10,pady=10)
@@ -76,6 +77,7 @@ def main():
     Window= tk.Tk()
     Window.title("Youtube Video Downloader")
     Window.geometry("400x300+100+50")
+    Window.iconbitmap("icon.ico")
     label = tk.Label(text="Enter the URL")
     label.pack(padx=10, pady=10)
     entry=tk.Entry(width=40)
