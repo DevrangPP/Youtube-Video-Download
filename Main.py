@@ -1,20 +1,23 @@
 import yt_dlp
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox,filedialog
 import imageio_ffmpeg
+import os
 
 def warning():
-    messagebox.showwarning("Error","Enter valid URL!!!")
+    messagebox.showerror("Error","Enter valid URL!!!")
 
-def get__streams_info(link,path):
+def get__streams_info(link):
     setting={"format":"bv*+ba/b","merge_output_format":"mp4"}
     try:
         yl = yt_dlp.YoutubeDL(setting)
         info={}
         info = yl.extract_info(url=link,download=False)
         formats=[]
+        id_list=[]
         for format in info.get("formats"):
             id=format.get("format_id")
+            id_list.append(id)
             ext=format.get("ext")
             res=format.get("resolution") or "audio only"
             size=format.get("filesize")
@@ -33,36 +36,27 @@ def get__streams_info(link,path):
         tk.Label(text="Enter the ID of the Stream to be Dowloaded").pack(padx=10,pady=10)
         format_id=tk.Entry()
         format_id.pack(padx=10,pady=10)
-        dowload_button=tk.Button(text="Download",command=lambda: dowload_video(format_id.get().strip(),link,path))
-        dowload_button.pack(padx=10,pady=10)
+        tk.Button(text="Download",command=lambda: dowload_video(format_id.get().strip(),link,id_list)).pack(padx=10,pady=10)
         info_window.mainloop()
     except Exception as e:
         print(e)
         return 0
 
-
-
-
-
-
-
-def dowload_video(id,url,path):
+def dowload_video(id,url,id_list):
+    if id not in id_list:
+        messagebox.showerror("Error","Enter a Valid ID")
+        return 0
+    f=tk.StringVar()
+    folder=filedialog.askdirectory(title="Select the Location")
+    if folder:
+        f.set(folder)
+    path=f.get()
     print(id)
     print(type(id))
-    setting={"format_id":id,"merge_output_format":"mp4","ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe}
+    setting={"format_id":id,"merge_output_format":"mp4","ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),"outtmpl": str(os.path.join(str(path), "%(title)s.%(ext)s"))}
     yl=yt_dlp.YoutubeDL(setting)
-    yl.download(url_list=list(url))
-    print("doweloed")
-
-
-
-
-
-
-
-
-
-    
+    yl.download(url_list=[url])
+    messagebox.showinfo("Status","Video Downloaded Succesfully")
 
 def main():
     def get_streams():
@@ -72,13 +66,12 @@ def main():
             warning()
             print("Empty")
             return 0
-        path="D:\\Learning\\Youtube Dowloader\\Videos"
-        streams=get__streams_info(link=url,path=path)
+        streams=get__streams_info(link=url)
         if streams ==0:
             warning()
             print("Invalid")
             return 0
-        dowload_video(streams,url,path)
+        dowload_video(streams,url)
  
     Window= tk.Tk()
     Window.title("Youtube Video Downloader")
