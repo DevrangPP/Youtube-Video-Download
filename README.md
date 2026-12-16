@@ -1,6 +1,5 @@
 
-# Project Name
-Youtube Video Downloader
+# Youtube Video Downloader
 
 It is built using mainly Python and yt_dlt Module
 
