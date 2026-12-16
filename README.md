@@ -35,6 +35,7 @@ python main.py
 Interface for Entering url of the Video to be Downloaded
 ![Screenshot of the app](docs/image1.png)
 
+
 Interface Showing the Available Streams
 ![Screenshot of the app](docs/image2.png)
 
