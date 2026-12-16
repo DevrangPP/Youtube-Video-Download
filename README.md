@@ -31,6 +31,12 @@ For proper Working Install All required Dependencies using the Requirements.txt
 python main.py
 ```
 
+
+Interface for Entering url of the Video to be Downloaded
 ![Screenshot of the app](docs/image1.png)
+
+Interface Showing the Available Streams
 ![Screenshot of the app](docs/image2.png)
+
+Interface for Entering ID of the Preferred Stream to be Downloaded
 ![Screenshot of the app](docs/image3.png)
