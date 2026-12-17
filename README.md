@@ -16,7 +16,12 @@ For proper Working Install All required Dependencies using the Requirements.txt
 2. Create and activate a virtual environment:
    ```powershell
    python -m venv venv
+
+   Window:
    venv\Scripts\Activate.ps1
+
+   Linux/Mac:
+   source venv/bin/activate
    ```
 
 3. Install dependencies:
@@ -27,7 +32,7 @@ For proper Working Install All required Dependencies using the Requirements.txt
 ## Usage
 
 ```bash
-python main.py
+python Main.py
 ```
 
 # Images of the Program
