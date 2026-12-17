@@ -34,8 +34,7 @@ def get__streams_info(link):
         if sys.platform.startswith("win"):
             info_window.iconbitmap("icon.ico")
         else:
-            icon =tk.PhotoImage("icon.png")
-            info_window.iconphoto(True,icon)
+           pass
         streams="\n\n".join(formats) if formats else "No streams Found"
         frame=tk.Frame(info_window,padx=10,pady=10)
         frame.pack(fill="both",expand=True)
