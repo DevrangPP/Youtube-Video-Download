@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import messagebox,filedialog
 from tkinter.scrolledtext import ScrolledText
 import imageio_ffmpeg
-import os
+import os,sys
 
 def warning():
     messagebox.showerror("Error","Enter valid URL!!!")
@@ -31,7 +31,11 @@ def get__streams_info(link):
         info_window=tk.Tk()
         info_window.title("Available Streams")
         info_window.geometry("700x700+500+80")
-        info_window.iconbitmap("icon.ico")
+        if sys.platform.startswith("win"):
+            info_window.iconbitmap("icon.ico")
+        else:
+            icon =tk.PhotoImage("icon.png")
+            info_window.iconphoto(True,icon)
         streams="\n\n".join(formats) if formats else "No streams Found"
         frame=tk.Frame(info_window,padx=10,pady=10)
         frame.pack(fill="both",expand=True)
@@ -83,7 +87,11 @@ def main():
     Window= tk.Tk()
     Window.title("Youtube Video Downloader")
     Window.geometry("400x300+100+50")
-    Window.iconbitmap("icon.ico")
+    if sys.platform.startswith("win"):
+        Window.iconbitmap("icon.ico")
+    else:
+        icon =tk.PhotoImage("icon.png")
+        Window.iconphoto(True,icon)
     label = tk.Label(text="Enter the URL")
     label.pack(padx=10, pady=10)
     entry=tk.Entry(width=40)
